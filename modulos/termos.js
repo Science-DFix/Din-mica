@@ -426,13 +426,19 @@ T(9,'vendaval',`${q(0,'Fr²','h')} = ${fr(`${q(1,'U','d')}²`,`${q(2,'g′','h')
 ['Espessura H','f','H','Camada funda é mais difícil de virar.'],
 ['Aceleração do vento ∂u/∂x','d',null,'Positiva na subida da serra se Fr < 1 e positiva na descida se Fr > 1. No vendaval, as duas coisas acontecem.'],
 ['Inclinação da serra ∂h_M/∂x','z','h','Serra mais alta leva o Froude até 1 no topo.']]);
+T(9,'lee',`${q(0,fr('∂T′','∂t'),'z')} = −${q(1,'v′','f')}${q(2,fr('∂T','∂y'),'d')} + ${fr(`(Γ<sub>d</sub> − ${q(3,'Γ','h')})${q(4,'h','z')} − T′`,'τ')} − U<sub>0</sub>${fr('∂T′','∂x')}`,[
+['Temperatura ao pé da serra','z','t','É a cor do chão na cena. Ar mais quente pesa menos, e a superfície de pressão afunda ali.',s=>'até '+f1(Math.max(...CAP[9].exps[8].m(s).b))+' °C acima da média'],
+['Vento da perturbação v′','f','A','O cavado em altitude faz o vento girar até o chão. À frente dele, o vento vem do norte e traz ar quente.'],
+['Contraste entre norte e sul ∂T/∂y','d','U','Pelo vento térmico, acompanha o aumento do vento com a altura. É a energia que a baixa usa para crescer.'],
+['Queda da temperatura do ar Γ','h','G','Se o ar em volta já esfria quase 9,8 °C por km, quem desce chega quase sem diferença.'],
+['Descida h','z','h','Cada quilômetro de descida soma Γ_d − Γ graus.',s=>f1((9.8-s.G)*s.h)+' °C']]);
 T(9,'cape',`${q(0,'CAPE','z')} = ∫ g ${fr(`${q(1,'T<sub>parcela</sub>','d')} − ${q(2,'T<sub>fora</sub>','h')}`,'T<sub>fora</sub>')} dz,  ${q(3,'w<sub>máx</sub>','d')} = √(2 CAPE)`,[
 ['Energia disponível CAPE','z','u','A área vermelha do gráfico. A umidade do chão é o que mais a alimenta.',s=>nf(F8.sond({T:s.T,u:s.u,G:s.G}).B,0)+' J/kg'],
 ['Temperatura da parcela','d','T','Sai do chão. Mais quente e mais úmida, chega mais quente lá em cima.'],
 ['Temperatura do ar em volta','h','G','Se cair depressa com a altura, o ar de cima é frio, e a parcela ganha vantagem.'],
 ['Subida máxima','d',null,'O teto sem mistura e sem peso das gotas.',s=>nf(F8.sond({T:s.T,u:s.u,G:s.G}).w,0)+' m/s']]);
 T(9,'entranha',`${fr('d','dz')}(${q(0,fr('w²','2'),'d')}) = ${q(1,`g${fr('T<sub>nuvem</sub> − T<sub>fora</sub>','T<sub>fora</sub>')}`)} − ${q(2,'λ','z')}w²`,[
-['Energia da subida w²/2','d',null,'No gráfico, a curva verde é w.',s=>{const r=CAP[9].exps[9].r(s)[1];return r.lnb==null?'não sobe':nf(r.wm,0)+' m/s no máximo'}],
+['Energia da subida w²/2','d',null,'No gráfico, a curva verde é w.',s=>{const r=CAP[9].exps[10].r(s)[1];return r.lnb==null?'não sobe':nf(r.wm,0)+' m/s no máximo'}],
 ['Empuxo','','u','A mistura também o diminui, porque esfria a nuvem. Ar seco em volta piora.'],
 ['Mistura λ','z','la','As setas vermelhas. O ar engolido estava parado e rouba velocidade.']]);
 T(9,'supercelula',`${q(0,fr('∂ζ′','∂t'),'z')} = ${q(1,fr('∂w′','∂y'),'d')} ${q(2,fr('du','dz'),'h')}`,[
@@ -441,8 +447,8 @@ T(9,'supercelula',`${q(0,fr('∂ζ′','∂t'),'z')} = ${q(1,fr('∂w′','∂y'
 ['Giro deitado du/dz','h','S','As linhas amarelas. A corrente as dobra para cima.',s=>sci(s.S/4e3)+' s⁻¹']]);
 T(9,'furacao',`${q(0,fr('v²','r'),'z')} + ${q(1,'fv','f')} = ${q(2,fr('∂Φ','∂r'))}`,[
 ['Centrífuga v²/r','z','V','Cresce com o quadrado do vento. Perto do olho é dezenas de vezes maior que Coriolis.'],
-['Coriolis fv','f','lat','Só iguala a centrífuga longe do centro, no círculo azul.',s=>'iguais a '+nf(CAP[9].exps[11].f(s).ri/1e3,0)+' km'],
-['Força da pressão ∂Φ/∂r','','r','A rampa do funil. Precisa segurar as outras duas.',s=>nf(1010-CAP[9].exps[11].f(s).p(0),0)+' hPa a menos no centro']]);
+['Coriolis fv','f','lat','Só iguala a centrífuga longe do centro, no círculo azul.',s=>'iguais a '+nf(CAP[9].exps[12].f(s).ri/1e3,0)+' km'],
+['Força da pressão ∂Φ/∂r','','r','A rampa do funil. Precisa segurar as outras duas.',s=>nf(1010-CAP[9].exps[12].f(s).p(0),0)+' hPa a menos no centro']]);
 T(9,'motor',`${q(0,'V<sub>p</sub>²','h')} = ${fr('C<sub>k</sub>','C<sub>D</sub>')} ${fr(`${q(1,'T<sub>s</sub>','z')} − ${q(2,'T<sub>0</sub>','f')}`,q(2,'T<sub>0</sub>','f'))} ${q(3,'(k<sub>s</sub>* − k)','d')}`,[
 ['Vento no limite V_p','h',null,'A linha tracejada do gráfico. Fórmula de Emanuel, que vai além do texto de Holton.',s=>nf(F8.moto(s).Vp,0)+' m/s'],
 ['Temperatura do mar T_s','z','T','Conta duas vezes: aumenta o rendimento e, principalmente, o vapor que o mar oferece.'],

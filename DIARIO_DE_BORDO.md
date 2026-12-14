@@ -13,7 +13,7 @@
 - **GitHub:** https://github.com/Science-DFix/Din-mica (público). `biblioteca/` e `video/` ficam fora pelo `.gitignore`: livros com direitos autorais, vídeos de terceiros e 1,5 GB.
 
 ## O que foi feito
-0. Sugestões do professor (14/12/2026): **equação clicável** e versão **No dia a dia**. Hoje: 88 experimentos, todos com equação clicável, 60 com dia a dia (ver seções próprias abaixo).
+0. Sugestões do professor (14/12/2026): **equação clicável** e versão **No dia a dia**. Hoje: 89 experimentos, todos com equação clicável, 61 com dia a dia (ver seções próprias abaixo).
 1. Levantamento de livros, artigos e aulas, reunidos em `biblioteca/`.
 2. Formato do curso: uma aba por capítulo. Cada experimento tem equação, cena animada, controles, situações prontas, "Preveja antes de mexer", dedução e limites do modelo.
 3. Novo visual 3D, inspirado nos vídeos da pasta `video/`, aplicado a todas as cenas dos capítulos 1 a 5. Os capítulos 6 a 9 já nasceram assim.
@@ -28,11 +28,11 @@
 | 6 | onda inclinada, cavado anda, medir o invisível, cavado se aprofunda, até onde desce, bola de vorticidade, ômega, vetor Q, ciclone completo |
 | 7 | Fourier, grupo, som, água rasa, onda interna, serra, inércia-gravidade, ajuste geostrófico, Rossby, trem de ondas, ressonância |
 | 8 | onda que cresce, curva de estabilidade, por dentro da onda, energia e atraso da temperatura, energia disponível, rampa da instabilidade, Rayleigh, Eady, semente em altitude, crescimento passageiro, desenvolvimento a jusante |
-| 9 | rampa da frente, frontogênese, circulação da frente, frente que se fecha, instabilidade simétrica, serra isolada, ondas presas, vendaval, CAPE, nuvem que se mistura, supercélula, furacão, motor do furacão |
+| 9 | rampa da frente, frontogênese, circulação da frente, frente que se fecha, instabilidade simétrica, serra isolada, ondas presas, vendaval, cavado dos Andes (`lee`), CAPE, nuvem que se mistura, supercélula, furacão, motor do furacão |
 
 Ficou de fora: vento ageostrófico (Holton 6.4.3, Fig. 6.15) e pêndulo simples (7.2). A instabilidade inercial (7.5.1) entrou em `simetrica`, como caso de giro anticiclônico.
 
-Contas que vão além do texto dos livros, avisadas na página: solução de Hoskins e Bretherton (`colapso`), altura crítica da serra e salto (`vendaval`), fórmula de Emanuel (`motor`). Em `supercelula`, a divisão da tempestade é um roteiro desenhado, não uma simulação.
+Contas que vão além do texto dos livros, avisadas na página: solução de Hoskins e Bretherton (`colapso`), altura crítica da serra e salto (`vendaval`), fórmula de Emanuel (`motor`), modelo de Eady com ar aquecido na descida (`lee`, montagem nossa a pedido do usuário, apoiada em Mendes 2007 e Dalanhese 2023, na biblioteca). Em `supercelula`, a divisão da tempestade é um roteiro desenhado, não uma simulação.
 
 ## Decisões que valem para os próximos capítulos
 - Prakki escreve para o **Hemisfério Sul**: testar com f < 0 antes de dizer que um sinal está errado. Baixa gira no sentido horário; alta fica à esquerda do vento.
@@ -117,7 +117,7 @@ bash fisica.sh          # confere as contas do cap. 7 com os problemas dos livro
 bash fisica89.sh        # o mesmo para os caps. 8 e 9; "RUIM" não pode aparecer
 ```
 
-Últimos resultados, todos com 0 ruins: cap. 1: 1.461; 2: 1.467; 3: 1.420; 4: 1.879; 5: 1.574; 6: 1.925; 7: 2.108; 8: 2.197; 9: 2.611 testes (inclui termos e cenas do dia a dia).
+Últimos resultados, todos com 0 ruins: cap. 1: 1.461; 2: 1.467; 3: 1.420; 4: 1.879; 5: 1.574; 6: 1.925; 7: 2.108; 8: 2.197; 9: 2.891 testes (inclui termos e cenas do dia a dia).
 
 ## Erros de impressão encontrados (caps. 6 a 9)
 Os dos capítulos anteriores estão dentro dos experimentos correspondentes.
