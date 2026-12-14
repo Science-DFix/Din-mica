@@ -8,7 +8,7 @@ Cada experimento tem uma equação, uma cena 3D animada e controles:
 - mude os controles e veja a atmosfera responder;
 - abra **No dia a dia** para ver a mesma ideia numa pia, num carrossel ou num lago.
 
-Prontos: capítulos 1 a 7.
+Prontos: capítulos 1 a 9.
 
 ## Como abrir
 

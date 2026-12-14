@@ -532,4 +532,128 @@ L(7,'montanha','riacho','Um obstáculo parado numa corrente cria ondas que não 
 L(7,'ajuste','bacia','Um desnível solto vira ondas que se espalham com velocidade √(gH).','Na assadeira a água termina plana, porque a rotação não conta. Na atmosfera Coriolis segura parte do desnível, e sobra um vento em equilíbrio. É exatamente o que a assadeira não mostra.');
 L(7,'trem','lago','Um distúrbio isolado se abre numa fila de cristas, e a energia não anda com a velocidade delas.','A diferença é invertida. No lago fundo a energia anda mais devagar que as cristas. No trem de Rossby do primeiro botão ela anda mais depressa, e por isso surgem ondas novas na frente. Além disso, o lago se abre para todos os lados e a onda de Rossby tem lado preferido.');
 L(7,'ressonancia','balanco','A mesma força dá resposta enorme quando combina com o ritmo natural, e o atrito impede que cresça sem fim.','No balanço o empurrão varia no tempo. Nas montanhas a força está parada, e quem precisa combinar é o vento: há ressonância quando a onda livre ficaria parada sobre a serra.');
+
+// ---------- Capítulos 8 e 9
+C.lapis={t:'O lápis em pé na ponta',alt:'Lápis equilibrado na ponta que cai cada vez mais depressa',
+ lead:'Equilibre um lápis na ponta. Um desvio menor que a espessura de um fio de cabelo basta: ele cresce devagar no começo e depressa no fim.',
+ eq:m=>`θ ≈ ½ ${m('e','z','θ<sub>0</sub>')} e<sup>αt</sup>,  α = √(3g/2${m('L','f','L')})`,
+ ctl:[{k:'t',l:'Tempo',a:0,b:1.5,st:.01,f:v=>n2(v)+' s'},{k:'e',l:'Desvio inicial θ₀',c:'z',a:-5,b:1,st:.1,f:v=>(v<-1.9?sci(pot(v)):nf(pot(v),v<0?2:1))+'°'},{k:'L',l:'Comprimento L',c:'f',a:.08,b:1.5,st:.02,f:v=>n0(v*100)+' cm'}],play:{k:'t',a:0,b:1.5,d:5,l:'Soltar o lápis'},
+ pre:[['Lápis quase perfeito',{t:.75,e:-2,L:.18}],['Inclinado 1 grau',{t:.35,e:0,L:.18}],['Cabo de vassoura',{t:1.1,e:-1,L:1.2}]],
+ a:s=>Math.sqrt(1.5*G/s.L),th(s){const a=this.a(s);let x=rad(pot(s.e)),v=0;for(let t=0;t<s.t&&x<PI/2;t+=.0025){v+=a*a*Math.sin(x)*.0025;x+=v*.0025}return Math.min(PI/2,x)},
+ num(s){const a=this.a(s);return[['Ângulo agora',nf(this.th(s)*180/PI,this.th(s)<.02?3:1)+'°','z'],['O desvio dobra a cada',n2(Math.LN2/a)+' s','f']]},
+ say(s){const q=this.th(s)*180/PI;return q>=89?'Caiu. Quase toda a queda aconteceu no último instante.':q<3?'Parece parado em pé, mas o desvio já está dobrando sem parar.':'Agora a queda fica visível. Começou muito antes disso.'},
+ draw(d,W,H,s,T,y0,g){const q=this.th(s),L=1.25+.35*lim(s.L,0,1),P=r=>[r*Math.sin(q),0,.02+r*Math.cos(q)],e=.05;
+  const R=cena3(g,W,H,T,y0,{...cam(.25,.2,5.6,.8),cena:o=>{o.terreno(()=>0,hexa(MA),{n:2,Y:1,b:-.16});o.cano(P(0),P(.22),.004,e,'#e8c79a',1,20);o.cano(P(0),P(.07),.003,.017,'#333c4a',1,16);o.cano(P(.22),P(L),e,e,'#f1b52b',1,20);o.cano(P(L),P(L+.09),e,e,'#e0736a',1,20);o.linha([[0,0,.02],[0,0,L+.35]],'#ffffff',.008,.8,2);o.linha(seq(24,u=>[L*.7*Math.sin(q*u),0,.02+L*.7*Math.cos(q*u)]),K.z,.018)},frente:o=>{const v=Math.min(.7,q*this.a(s)*.12);if(v>.06&&q<1.5)o.seta(P(L*.8),[P(L*.8)[0]+v*Math.cos(q),0,P(L*.8)[2]-v*Math.sin(q)],K.d,.05)}});if(!R)return;
+  rot3(d,R,'equilíbrio',[0,0,L+.35],K.ink,'center',0,-10,14);if(q>.05)rot3(d,R,nf(q*180/PI,0)+'°',P(L*.5),K.z,'left',26,0,16)},
+ casa:'Solte um cabo de vassoura e um lápis em pé ao mesmo tempo. O cabo demora mais a cair: com objeto maior, o desvio dobra mais devagar.'};
+C.aquario={t:'Duas águas e uma divisória',alt:'Aquário com água salgada e doce que se rearranjam quando a divisória sai',
+ lead:'Água salgada e colorida de um lado, água doce do outro. Puxe a divisória: ninguém empurra, e mesmo assim tudo se move.',
+ eq:m=>`U ≈ ½[g ${fr(m('r','z','δρ'),'ρ')} ${m('H','f','H')}]<sup>1/2</sup>`,
+ ctl:[{k:'t',l:'Tempo',a:0,b:12,st:.1,f:v=>n1(v)+' s'},{k:'r',l:'Diferença de densidade δρ/ρ',c:'z',a:0,b:5,st:.1,f:v=>n1(v)+'%'},{k:'H',l:'Profundidade H',c:'f',a:5,b:30,st:1,f:v=>v+' cm'}],play:{k:'t',a:0,b:12,d:8,l:'Puxar a divisória'},
+ pre:[['Água com sal',{t:2.5,r:2.5,H:15}],['Com a divisória',{t:0,r:2.5,H:15}],['Pouco sal',{t:2.5,r:.3,H:15}],['Mesma água',{t:5,r:0,H:15}]],
+ u:s=>.5*Math.sqrt(G*s.r/100*s.H/100),
+ num(s){const u=this.u(s);return[['Velocidade da ponta',n1(u*100)+' cm/s','d'],['Chega ao fim do aquário em',u?tempo(.3/u):'nunca']]},
+ say(s){const u=this.u(s);return!s.r?'Pesos iguais: nada se move. Não há energia guardada.':s.t<=0?'A água pesada está alta demais de um lado. Há energia guardada na diferença.':u*s.t<.3?`A água salgada escorre por baixo, a ${n1(u*100)} cm/s, e a doce volta por cima.`:'A salgada ficou embaixo e a doce em cima. Acabou a energia para gastar.'},
+ draw(d,W,H,s,T,y0,g){const X=1.8,Y=.5,h=.55+.7*s.H/30,x=lim(this.u(s)*s.t/.3,0,1),f=lim((this.u(s)*s.t-.3)/.5,0,1),zi=p=>s.t<=0||!s.r?(p<0?h:0):(()=>{const L=x*X;if(p<-L)return h;if(p>L)return 0;const a=h/2*(1-Math.tanh(p/L*2)/Math.tanh(2)*(1-f));return a})();
+  const R=cena3(g,W,H,T,y0,{...cam(.3,.24,5.8,.5),cena:o=>{o.caixa(0,0,-.1,X+.2,Y+.2,.1,MA);const n=120,xs=u=>X*(2*u-1);for(const y of[-Y,Y])o.folha(n,1,(u,v)=>[xs(u),y,zi(xs(u))*v],'#d0543c');o.folha(n,1,(u,v)=>[xs(u),Y*(2*v-1),zi(xs(u))+.002],'#ef7d5d');o.folha(1,1,(u,v)=>[-X,Y*(2*u-1),zi(-X)*v],'#d0543c');o.folha(n,1,(u,v)=>[xs(u),-Y,zi(xs(u))+(h-zi(xs(u)))*v],AG,.6);o.folha(1,1,(u,v)=>[X,Y*(2*u-1),zi(X)+(h-zi(X))*v],AG,.6);o.folha(1,1,(u,v)=>[xs(u),Y*(2*v-1),h+.004],VI,.25);o.folha(1,1,(u,v)=>[xs(u),-Y-.01,(h+.25)*v],VI,.14);if(s.t<=0)o.caixa(0,0,0,.025,Y,h+.2,'#eef3f8');for(const a of[-X,X])for(const b of[-Y,Y])o.linha([[a,b,0],[a,b,h+.25]],'#ffffff',.012,.8)},
+   frente:o=>{if(s.r&&s.t>0&&x<1){o.seta([x*X-.6,-Y-.05,.1],[x*X-.05,-Y-.05,.1],K.d,.05);o.seta([-x*X+.6,-Y-.05,h-.1],[-x*X+.05,-Y-.05,h-.1],K.d,.05)}}});if(!R)return;
+  rot3(d,R,'salgada',[-X*.75,-Y,h*.35],K.ink,'center',0,0,16);rot3(d,R,'doce',[X*.75,-Y,h*.65],K.ink,'center',0,0,16)},
+ casa:'Num pote retangular, segure um cartão bem justo no meio. De um lado, água com sal e corante; do outro, água pura. Puxe o cartão.'};
+C.tanque={t:'Uma bacia girando com gelo no meio',alt:'Bacia girando com centro frio, borda quente e ondas em volta',
+ lead:'Gelo no centro é o polo, água morna na borda é o equador, e a bacia gira. Com giro lento, nada. Com giro mais rápido, aparecem ondas e redemoinhos.',
+ eq:m=>`L<sub>R</sub> = ${fr(`√(g α ${m('dT','z','δT')} ${m('H','h','H')})`,`2${m('w','f','Ω')}`)}`,
+ ctl:[{k:'w',l:'Giro da bacia Ω',c:'f',a:.5,b:20,st:.5,f:v=>n1(v)+' voltas por minuto'},{k:'dT',l:'Diferença de temperatura',c:'z',a:1,b:25,st:1,f:v=>v+' °C'},{k:'H',l:'Profundidade da água',c:'h',a:3,b:15,st:1,f:v=>v+' cm'}],
+ pre:[['Ondas como as do tempo',{w:5,dT:8,H:8}],['Giro lento',{w:1,dT:8,H:8}],['Giro rápido',{w:18,dT:8,H:8}]],
+ r(s){const f=2*s.w*2*PI/60,L=Math.sqrt(G*2e-4*s.dT*s.H/100)/f,n=2*PI*.12/(3.9*L);return{L,n,m:Math.min(14,Math.round(n))}},
+ num(s){const r=this.r(s);return[['Raio de deformação',n1(r.L*100)+' cm','f'],['Ondas em volta da bacia',r.n<1.5?'nenhuma':'cerca de '+r.m,'z']]},
+ say(s){const r=this.r(s);return r.n<1.5?'O giro é fraco. A água fria escorre pelo fundo e a morna volta por cima, sem ondas.':r.m<9?`A bacia escolhe cerca de ${r.m} ondas, que levam calor da borda para o centro.`:'Giro rápido: as ondas ficam pequenas e viram redemoinhos desordenados.'},
+ draw(d,W,H,s,T,y0,g){const r=this.r(s),m=r.n<1.5?0:r.m,fa=fase(this,T,.25),A=m?Math.min(.3,1.5/m)*.75:0,te=(x,y)=>{const R=Math.hypot(x,y),a=Math.atan2(y,x)-fa,on=A*(Math.sin(m*a+R*2)+(m>8?.6*Math.sin((m+3)*a-R*5+T*.4):0));return lim((R-.95+on*Math.sin(PI*lim((R-.35)/1.2,0,1)))*2.1,-1,1)};
+  const R=cena3(g,W,H,T,y0,{...cam(.2,.78,6,.1),cena:o=>{o.cano([0,0,-.15],[0,0,.0],1.75,1.75,'#8c6a48',1,56);o.folha(96,40,(u,v)=>{const a=u*2*PI,q=.34+1.26*v;return[q*Math.cos(a),q*Math.sin(a),.42]},(u,v)=>{const a=u*2*PI,q=.34+1.26*v;return tons(te(q*Math.cos(a),q*Math.sin(a))*.95)});o.cano([0,0,0],[0,0,.55],1.62,1.62,VI,.25,56);o.linha(o.anel([0,0,.55],1.62),'#ffffff',.02);o.cano([0,0,0],[0,0,.6],.34,.34,'#cfe8f7',1,40,2);for(let i=0;i<7;i++){const a=i*2.4,q=i?.2:0;o.bola([q*Math.cos(a),q*Math.sin(a),.62],.1,'#f2fbff',.3)}o.linha(seq(40,u=>[1.9*Math.cos(u*4.6),1.9*Math.sin(u*4.6),.2]),K.f,.025)},
+   frente:o=>{const a=4.6;o.seta([1.9*Math.cos(a),1.9*Math.sin(a),.2],[1.9*Math.cos(a)-.35*Math.sin(a),1.9*Math.sin(a)+.35*Math.cos(a),.2],K.f,.05)}});if(!R)return;
+  rot3(d,R,'gelo',[0,0,.7],K.f,'center',0,-14,15);rot3(d,R,'água morna',[0,-1.6,.42],K.z,'center',0,34,15)},
+ casa:'Com um toca-discos velho ou um prato giratório, uma bacia e uma lata com gelo no meio, espere a água girar junto e pingue corante. As ondas aparecem em minutos.'};
+C.massa={t:'Esticar a massa listrada',alt:'Massa com listras que se aproximam quando ela é esticada',
+ lead:'Massa de biscoito com listras de duas cores. Puxe pelas pontas das listras: elas ficam compridas, finas e muito próximas.',
+ eq:m=>`distância = d<sub>0</sub> ÷ ${m('e','d','esticada')}`,
+ ctl:[{k:'e',l:'Quantas vezes esticada',c:'d',a:1,b:5,st:.05,f:v=>n1(v)+' vezes'},{k:'b',l:'Ângulo entre o puxão e as listras',c:'h',a:0,b:90,st:5,f:v=>v+'°'}],play:{k:'e',a:1,b:5,d:6,l:'Esticar'},
+ pre:[['Puxar ao longo das listras',{e:2.5,b:0}],['Antes de esticar',{e:1,b:0}],['Puxar através delas',{e:2.5,b:90}],['Na diagonal',{e:2.5,b:45}]],
+ k(s){const b=rad(s.b);return[-Math.sin(b)/s.e,Math.cos(b)*s.e]},
+ num(s){const k=Math.hypot(...this.k(s));return[['Distância entre listras de 2 cm',n1(2/k)+' cm','z'],['Contraste por centímetro','×'+n1(k)]]},
+ say(s){const k=Math.hypot(...this.k(s));return s.e<1.05?'Listras largas. Escolha para onde puxar.':k>1.1?`As listras ficaram ${n1(k)} vezes mais juntas. É o que o vento faz com as isotermas.`:k<.9?'Puxando através das listras, elas se alargam: o contraste se desfaz.':'Os dois efeitos se compensam por enquanto.'},
+ draw(d,W,H,s,T,y0,g){const e=Math.sqrt(s.e),X=.85*e,Y=.85/e,k=this.k(s);
+  const z=2.1/(X+.6)>1?1:2.1/(X+.6),R=cena3(g,W,H,T,y0,{...cam(.15,.72,6,0),cena:o=>{o.caixa(0,0,-.12,2.2,1.25,.1,MA);const P=(u,v)=>{const x=2*u-1,y=2*v-1,q=Math.sqrt(1-x*x*.3);return[X*z*x,Y*z*y*q,.05+.1*Math.sqrt(Math.max(0,1-Math.max(x*x,y*y)**3))]};o.folha(150,110,P,(u,v)=>{const x=(2*u-1)*X,y=(2*v-1)*Y*Math.sqrt(1-(2*u-1)**2*.3),a=Math.sin((k[0]*x+k[1]*y)*13);return a>0?[.93,.8,.55]:[.6,.32,.2]})},
+   frente:o=>{const L=.12+.06*s.e;for(const c of[1,-1]){o.seta([c*X*z*.85,0,.3],[c*(X*z*.85+L*1.5),0,.3],K.d,.06);if(s.e>1.05)o.seta([0,c*(Y*z+.4),.12],[0,c*(Y*z+.4-L),.12],K.f,.05)}}});if(!R)return;
+  rot3(d,R,'puxar',[X*z,0,.3],K.d,'center',0,-16,15)},
+ casa:'Faça listras com massinha de duas cores e estique com as mãos. Depois junte, gire 90° e estique na outra direção.'};
+C.transito={t:'O engarrafamento que surge do nada',alt:'Fila de carros em que os de trás alcançam os da frente',
+ lead:'Na estrada, os carros de trás vêm mais depressa que os da frente. Ninguém freia, e a faixa entre os rápidos e os lentos encolhe até sumir.',
+ eq:m=>`tempo = ${fr(m('D','f','D'),`${m('a','z','V<sub>trás</sub>')} − ${m('b','d','V<sub>frente</sub>')}`)}`,
+ ctl:[{k:'t',l:'Tempo',a:0,b:180,st:1,f:v=>v+' s'},{k:'a',l:'Velocidade atrás',c:'z',a:40,b:120,st:5,f:v=>v+' km/h'},{k:'b',l:'Velocidade na frente',c:'d',a:20,b:100,st:5,f:v=>v+' km/h'},{k:'D',l:'Trecho de mudança no início D',c:'f',a:200,b:1500,st:50,f:v=>v+' m'}],play:{k:'t',a:0,b:180,d:8,l:'Andar'},
+ pre:[['Quase juntos',{t:70,a:100,b:60,D:1000}],['No início',{t:0,a:100,b:60,D:1000}],['Todos iguais',{t:70,a:80,b:80,D:1000}]],
+ tc:s=>s.a>s.b?s.D*3.6/(s.a-s.b):1e9,
+ num(s){const t=this.tc(s);return[['Trecho de mudança agora',n0(Math.max(0,s.D*(1-s.t/t)))+' m','f'],['Some depois de',t<1e8?tempo(t):'nunca','z']]},
+ say(s){const t=this.tc(s);return t>1e8?'Quem está atrás não é mais rápido. O trecho não encolhe.':s.t>=t?'O trecho sumiu: rápidos e lentos no mesmo lugar. Na vida real, freada brusca ou batida.':`Faltam ${tempo(t-s.t)} para os rápidos alcançarem os lentos.`},
+ draw(d,W,H,s,T,y0,g){const tc=this.tc(s),t=Math.min(s.t,tc),D=s.D,X=2.1,va=s.a/3.6,vb=s.b/3.6,vm=(va+vb)/2,N=32,E=1600,B=(o,x,y,c)=>{o.caixa(x,y,.02,.055,.035,.04,c);o.caixa(x-.008,y,.06,.03,.03,.03,'#1f2c44')};
+  const cars=seq(N,u=>{const x=(2*u-1)*E*1.5,v=va+(vb-va)*lim(x/D+.5,0,1);return[(x+(v-vm)*t)/E*X,(v-vb)/Math.max(.1,va-vb),v]}).filter(p=>Math.abs(p[0])<X);
+  const R=cena3(g,W,H,T,y0,{...cam(.15,.42,5.8,.1),cena:o=>{o.terreno(()=>-.02,[.3,.5,.28],{n:2,Y:.9,b:-.15});o.folha(1,1,(u,v)=>[2.2*(2*u-1),-.24+.48*v,.0],'#3d4450');const m=calmo.matches?0:(T*vm*.02)%.4;for(let i=0;i<12;i++){const x=-2.2+((i*.4-m+4.8)%4.8);if(x<2.1)o.folha(1,1,(u,v)=>[x+.16*u,-.01+.02*v,.006],'#ffffff')}cars.forEach((p,i)=>B(o,p[0],i%2?.11:-.11,hex(tons(p[1]*1.5-.75))))},
+   frente:o=>{for(const[x,v,c]of[[-1.9,va,K.z],[1.2,vb,K.d]])o.seta([x,-.5,.1],[x+v*.02,-.5,.1],c,.05);const l=Math.max(0,D*(1-t/tc))/E*X/2;if(l>.02&&l<X)o.linha([[-l,.45,.1],[l,.45,.1]],K.f,.025)}});if(!R)return;
+  rot3(d,R,s.a+' km/h',[-1.9,-.5,.1],K.z,'left',0,28,15);rot3(d,R,s.b+' km/h',[1.2,-.5,.1],K.d,'left',0,28,15);rot3(d,R,'trecho de mudança',[0,.45,.1],K.f,'center',0,-14,14)},
+ casa:'Observe de uma passarela um trecho em que a velocidade cai. A faixa em que os carros freiam é curta e fica quase parada, embora os carros passem por ela.'};
+C.torneira={t:'O círculo na pia',alt:'Jato de torneira que se espalha raso e salta num anel mais fundo',
+ lead:'Abra a torneira sobre a pia lisa. A água corre rasa e rápida e, de repente, num círculo, fica funda e lenta. É um salto hidráulico.',
+ eq:m=>`R ≈ 0,73 ${m('Q','d','q')}<sup>5/8</sup>${m('v','z','ν')}<sup>−3/8</sup>g<sup>−1/8</sup>`,
+ ctl:[{k:'Q',l:'Água da torneira',c:'d',a:.5,b:12,st:.1,f:v=>n1(v)+' litros por minuto'},{k:'v',l:'Viscosidade ν',c:'z',a:-6.3,b:-4.5,st:.05,f:v=>sci(pot(v))+' m²/s'}],
+ pre:[['Torneira comum',{Q:4,v:-6}],['Torneira fechando',{Q:1,v:-6}],['Água quente',{Q:4,v:-6.3}],['Líquido grosso',{Q:4,v:-4.7}]],
+ r:s=>.73*(s.Q/6e4/2/PI)**.625*pot(s.v)**-.375*G**-.125,
+ num(s){const r=this.r(s);return[['Raio do círculo',n1(r*100)+' cm','h'],['Dentro do círculo','raso e rápido, Froude > 1','d'],['Fora','fundo e lento, Froude < 1']]},
+ say(s){return`O salto fica a cerca de ${n0(this.r(s)*100)} cm do jato. Abra mais a torneira e o círculo cresce.`},
+ draw(d,W,H,s,T,y0,g){const r=lim(this.r(s)*11,.15,1.6),X=1.9,h=q=>q<r?.03:.03+.13*(1-Math.exp(-(q-r)/.05))-.02*(1-Math.exp(-(q-r)/.4)),c=.08+.01*s.Q;
+  const R=cena3(g,W,H,T,y0,{...cam(.25,.5,6,.35),cena:o=>{o.cano([0,0,-.12],[0,0,-.02],X+.06,X+.06,'#c9d3de',1,64,2);o.folha(72,60,(u,v)=>{const a=u*2*PI,q=X*v;return[q*Math.cos(a),q*Math.sin(a),h(q)+(q>r&&q<r+.25?.012*Math.sin(a*14+T*6):0)]},(u,v)=>X*v<r?[.62,.84,.95]:[.2,.52,.75],.92);o.cano([0,0,.03],[0,0,1.75],c*1.25,c,AG,.75,24);o.cano([0,0,1.75],[0,0,1.95],c+.06,c+.06,CI,1,24);o.linha(o.anel([0,0,.19],r+.06),K.h,.018);for(let i=0;i<40;i++){const a=i*2.4,u=((T*(.6)+i*.13)%1),q=u*r;o.bola([q*Math.cos(a),q*Math.sin(a),.045],.018,'#ffffff')}for(let i=0;i<24;i++){const a=i*2.4+1,u=((T*.12+i*.17)%1),q=r+.1+u*(X-r-.15);o.bola([q*Math.cos(a),q*Math.sin(a),h(q)+.015],.018,'#ffffff')}},
+   frente:o=>{if(r>.4)o.seta([c*1.3,-.06,.12],[r*.92,-.06,.12],K.d,.045);if(X-r>.4)o.seta([r+.15,-.06,.26],[r+.32,-.06,.26],K.d,.045)}});if(!R)return;
+  rot3(d,R,'salto',[0,-r-.06,.19],K.h,'center',0,26,15)},
+ casa:'Encoste a ponta de uma faca na água rasa, dentro do círculo: forma-se um V, porque a onda não consegue subir a corrente. Fora do círculo, as ondas vão para todos os lados.'};
+C.balonista={t:'O balão de ar quente',alt:'Balão de passeio com ar quente dentro e ar frio fora',
+ lead:'O balão sobe porque o ar de dentro está mais quente que o de fora. Não importa quanto ele é quente: importa a diferença.',
+ eq:m=>`empuxo ÷ peso do ar quente = ${fr(`${m('d','z','T<sub>dentro</sub>')} − ${m('f','f','T<sub>fora</sub>')}`,m('f','f','T<sub>fora</sub>'))}`,
+ ctl:[{k:'d',l:'Temperatura dentro',c:'z',a:20,b:120,st:1,f:v=>v+' °C'},{k:'f',l:'Temperatura do ar de fora',c:'f',a:-5,b:38,st:1,f:v=>v+' °C'},{k:'m',l:'Peso do balão e das pessoas',c:'h',a:300,b:900,st:20,f:v=>v+' kg'}],
+ pre:[['Manhã fria',{d:90,f:10,m:600}],['Tarde quente',{d:90,f:34,m:600}],['Queimador apagado',{d:45,f:15,m:600}]],
+ l:s=>2800*101325/287*(1/(s.f+273.15)-1/(s.d+273.15)),
+ num(s){const l=this.l(s);return[['Carga que o ar quente sustenta',n0(Math.max(0,l))+' kg','d'],['Sobra',(l>s.m?'+':'')+n0(l-s.m)+' kg','z']]},
+ say(s){const l=this.l(s);return l>s.m*1.02?'A sobra faz o balão subir.':l>s.m*.98?'Empate: o balão paira.':s.f>28?'No ar quente da tarde, o mesmo balão não decola. Falta diferença de temperatura.':'O ar de dentro esfriou. O balão desce.'},
+ draw(d,W,H,s,T,y0,g){const q=lim((this.l(s)-s.m)/400,-1,1),z=.55+.45*q+(Math.abs(q)<1&&!calmo.matches?.04*Math.sin(T*1.2):0);
+  const R=cena3(g,W,H,T,y0,{...cam(.3,.16,6,1.05),cena:o=>{o.terreno((x,y)=>.05*Math.sin(x*2)*Math.cos(y*2)-.05,[.32,.55,.3],{n:30,Y:1.1,b:-.2});o.folha(32,24,(u,v)=>{const t=v*2.72,a=u*2*PI,r=.62*Math.sin(Math.min(t,PI*.5))*(t>PI/2?Math.cos((t-PI/2)*1.1)**.8*1:1);return[r*Math.cos(a),r*Math.sin(a),z+1+.62*Math.cos(t)*(t>PI/2?1.15:1)]},u=>Math.floor(u*16)%2?mix([.95,.75,.3],[1,.4,.25],lim((s.d-20)/100,0,1)):[.95,.94,.9]);for(const a of[.8,2.4,3.9,5.5])o.linha([[.1*Math.cos(a),.1*Math.sin(a),z+.13],[.18*Math.cos(a),.18*Math.sin(a),z+.36]],'#dfe8f2',.008);o.caixa(0,0,z,.1,.1,.13,MA);if(s.d>60)o.bola([0,0,z+.27],.04+.01*Math.sin(T*17),'#ffb347',.9)},
+   frente:o=>{const a=this.l(s)/900*.75;if(a>.04)o.seta([.85,0,z+1],[.85,0,z+1+a],K.d,.06);o.seta([.85,0,z+.95],[.85,0,z+.95-s.m/900*.75],K.h,.06)}});if(!R)return;
+  rot3(d,R,'empuxo',[.85,0,z+1.3],K.d,'left',14,0,15);rot3(d,R,'peso',[.85,0,z+.6],K.h,'left',14,0,15)},
+ casa:'Repare no horário dos passeios de balão: quase sempre ao nascer do sol, com ar frio e calmo.'};
+C.varal={t:'A roupa no varal',alt:'Camisetas no varal balançando ao vento e soltando vapor',
+ lead:'Roupa molhada seca depressa em dia de vento, mesmo na sombra. Se o ar já está cheio de vapor, o vento quase não ajuda.',
+ eq:m=>`evaporação ∝ ${m('v','d','V')}<sup>0,6</sup>[e<sub>s</sub>(pano) − ${m('u','f','e')}]`,
+ ctl:[{k:'v',l:'Vento V',c:'d',a:.2,b:10,st:.1,f:v=>n1(v)+' m/s'},{k:'T',l:'Temperatura do ar',c:'z',a:10,b:40,st:1,f:v=>v+' °C'},{k:'u',l:'Umidade do ar',c:'f',a:10,b:100,st:5,f:v=>v+'%'}],
+ pre:[['Dia seco com vento',{v:4,T:27,u:45}],['Sem vento',{v:.2,T:27,u:45}],['Tempo úmido',{v:4,T:22,u:95}]],
+ es:T=>.6112*Math.exp(17.67*T/(T+243.5)),w(s){let a=-20,b=s.T;for(let i=0;i<40;i++){const m=(a+b)/2;16.5*(this.es(m)-s.u/100*this.es(s.T))>s.T-m?b=m:a=m}return(a+b)/2},e(s){return 8.3*s.v**.6*(s.T-this.w(s))},
+ num(s){const e=this.e(s);return[['Temperatura do pano molhado',n0(this.w(s))+' °C','f'],['Tempo para secar, na sombra',e>1?tempo(.25*2.45e6/e):'não seca','d'],['Calor que a água leva',n0(e)+' W por m²','z']]},
+ say(s){const e=this.e(s);return e<40?(s.u>80?'O ar já está cheio de vapor. A roupa passa o dia no varal.':'Ar parado: uma camada úmida fica em volta do pano e segura a evaporação.'):s.v>1?'O vento troca o ar úmido junto do pano por ar mais seco, e a água evapora depressa.':'Sem vento, a roupa seca devagar.'},
+ draw(d,W,H,s,T,y0,g){const e=lim(this.e(s)/220,0,1),v=.12+s.v*.1,b=lim(s.v/9,0,1),t=calmo.matches?1:T,pano=(x,z,y0)=>b*.5*(1.32-z)/.7+.05*(.3+b)*Math.sin(x*6+z*5-t*(2+s.v*.8))*(1.32-z)/.7;
+  const R=cena3(g,W,H,T,y0,{...cam(.35,.2,5.8,.65),cena:o=>{o.terreno(()=>-.02,[.32,.56,.3],{n:2,Y:1.1,b:-.16});for(const x of[-1.9,1.9])o.cano([x,0,0],[x,0,1.5],.04,.035,MA,1,16);o.linha(seq(30,u=>[-1.9+3.8*u,0,1.42-.1*Math.sin(u*PI)]),'#ffffff',.012);
+    [[-1.1,'#f4f7fb'],[0,'#f1b52b'],[1.1,'#e0736a']].forEach(([x,c])=>{const P=(a,z)=>[x+a,pano(x+a,z),z];o.folha(16,16,(p,q)=>P(.28-.56*p,.62+.7*q),c);for(const k of[-1,1])o.folha(8,6,(p,q)=>P(k*(.28+.2*(k>0?1-p:p)),1.32-.26*(1-q)-.1*(k>0?1-p:p)),c);for(const k of[-.2,.2])o.caixa(x+k,-.02,1.28,.015,.02,.09,MA)});
+    const n=Math.round(90*e);for(let i=0;i<n;i++){const u=(t*(.25+.05*s.v)+i*.618)%1,x=-1.35+2.7*((i*.382)%1);o.bola([x+.2*u,pano(x,.9)+u*(.2+v*1.3),.75+.5*((i*.71)%1)+u*.45],.028-.014*u,'#eaf6ff',.5)}},
+   frente:o=>{for(const x of[-1.65,.55,1.65])o.seta([x,-.95,.95],[x,-.95+v*.9,.95],K.d,.05)}});if(!R)return;
+  rot3(d,R,'vento',[-1.65,-.95,.95],K.d,'center',0,26,15)},
+ casa:'Pendure dois panos iguais e molhados, um diante do ventilador e outro longe dele. Toque nos dois: o que seca mais depressa também está mais frio.'};
+
+L(8,'cresce','lapis','Um equilíbrio que não se sustenta. O desvio cresce na proporção dele mesmo, então dobra sempre no mesmo tempo.','O lápis cai com qualquer empurrão. A onda só cresce se tiver o tamanho certo. E o lápis gasta o próprio peso, enquanto a onda gasta o contraste de temperatura.');
+L(8,'curva','garrafa','Há um limite: a diferença de velocidade precisa vencer o que segura as camadas, e só certos tamanhos de onda crescem.','São instabilidades diferentes. Na garrafa a energia vem do próprio movimento, e as ondas têm centímetros. Na atmosfera vem do contraste de temperatura, e a rotação da Terra é essencial.');
+L(8,'fase','balanco','Só entra energia se o empurrão vier na hora certa. Aqui, o vento para o polo precisa coincidir com o ar quente.','No balanço, alguém de fora empurra. A onda atmosférica arruma o próprio atraso e tira a energia do vento médio.');
+L(8,'disponivel','aquario','A energia está na arrumação: pesado ao lado de leve. Depois que o pesado vai para baixo, acabou.','No aquário a água desce toda de uma vez. Na atmosfera a rotação da Terra segura o ar frio, e a energia só sai pelas ondas.');
+L(8,'eady','tanque','É o mesmo fenômeno em miniatura. Lado frio, lado quente e giro: surgem ondas com tamanho ligado ao raio de deformação.','A bacia tem paredes e dura minutos, e nela f é igual em toda parte: não há efeito β. O número de ondas mostrado é uma estimativa.');
+L(8,'jusante','lago','As cristas e o grupo têm velocidades diferentes, e a energia vai com o grupo.','No lago fundo o grupo é mais lento que as cristas. Aqui é mais rápido, e por isso o cavado novo nasce na frente, e não atrás.');
+L(9,'frente','aquario','O fluido pesado entra por baixo do leve em forma de cunha. Uma frente fria avança assim.','No aquário a cunha escorre até deitar. Na atmosfera Coriolis equilibra o empurrão, e a rampa pode se manter por dias.');
+L(9,'frontogenese','massa','Esticar numa direção aperta na outra. As listras são as isotermas, e o puxão é o eixo de dilatação.','A massa só obedece às mãos. O ar reage: quando as isotermas se juntam, nasce uma circulação que muda o próprio vento.');
+L(9,'colapso','transito','Quem vem atrás é mais rápido, e a faixa de mudança encolhe até zero em tempo finito. É o que a circulação faz com a frente no chão.','Os carros não se misturam nem mudam de velocidade pela proximidade. Na frente, o aperto aumenta a circulação, que aumenta o aperto.');
+L(9,'isolada','riacho','Um obstáculo parado numa corrente cria ondas que ficam no lugar.','As ondas do riacho ficam na superfície. As da serra larga sobem e levam energia para a estratosfera.');
+L(9,'sotavento','riacho','Aqui a semelhança é grande: as ondas ficam presas numa camada e formam fila só corrente abaixo, com distância que aumenta com a velocidade.','No riacho quem prende é a superfície da água. No ar é a camada de cima, menos estável.');
+L(9,'vendaval','torneira','Rápido e raso de um lado, lento e fundo do outro, com um salto no meio. O salto a sotavento da serra é igual.','Na pia a água já sai rápida do jato. No vendaval é a serra que faz a corrente lenta virar rápida. Na pia fina, a viscosidade e a tensão da superfície também ajudam a decidir o raio.');
+L(9,'cape','balonista','O que faz subir é a diferença de temperatura para o ar em volta. A CAPE soma esse empuxo em toda a altura.','O balão leva um queimador. A nuvem leva o dela no vapor: ao virar água, ele solta calor durante a subida.');
+L(9,'furacao','patins','O ar que entra para o centro gira mais depressa, como a patinadora que fecha os braços.','A patinadora não perde giro. No furacão o atrito com o mar gasta parte dele, e só o calor do mar mantém o vento.');
+L(9,'motor','varal','Vento mais forte evapora mais, e a água que evapora leva calor. Com ar saturado, o efeito quase para.','No varal o vapor vai embora. No furacão ele vira nuvem e solta o calor, que aumenta o vento, que aumenta a evaporação: é esse retorno que faz o motor crescer.');
 }

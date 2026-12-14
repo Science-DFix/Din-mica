@@ -3,20 +3,20 @@
 Última atualização: 14/12/2026
 
 ## Onde estamos
-- **Capítulos 1 a 7 prontos** (Holton + Prakki Satyamurty), todos com cenas 3D.
-- **Próximo: Capítulo 8, instabilidade baroclínica.** Só existe em Holton. Previsto: modelo de duas camadas, curva de estabilidade, energia da onda.
+- **Capítulos 1 a 9 prontos** (Holton + Prakki Satyamurty), todos com cenas 3D.
+- **Próximo: Capítulo 10, circulação geral.** Só existe em Holton. Previsto: célula de Hadley, balanço de momento angular, ciclo de energia de Lorenz.
 - Para abrir: `index.html` (funciona sem internet). Cópia online, privada: https://claude.ai/artifact/N4LY64hAZgdL2eNh7PjnHh
-- Para retomar com o Claude: abrir o terminal nesta pasta e pedir "leia o DIARIO_DE_BORDO.md e siga para o capítulo 8".
+- Para retomar com o Claude: abrir o terminal nesta pasta e pedir "leia o DIARIO_DE_BORDO.md e siga para o capítulo 10".
 
 ## Pontos anotados (14/12/2026)
 - **Tela cheia** (pedido do usuário, feito): ícone no canto da cena. Os controles viram painel flutuante de fundo opaco, que pode ser escondido. Código: `telaCheia` em `motor.js` e `cheia.css`.
 - **GitHub:** https://github.com/Science-DFix/Din-mica (público). `biblioteca/` e `video/` ficam fora pelo `.gitignore`: livros com direitos autorais, vídeos de terceiros e 1,5 GB.
 
 ## O que foi feito
-0. Sugestões do professor (14/12/2026): **equação clicável** nos 64 experimentos e versão **No dia a dia** em 45 deles (ver seções próprias abaixo).
+0. Sugestões do professor (14/12/2026): **equação clicável** e versão **No dia a dia**. Hoje: 88 experimentos, todos com equação clicável, 60 com dia a dia (ver seções próprias abaixo).
 1. Levantamento de livros, artigos e aulas, reunidos em `biblioteca/`.
 2. Formato do curso: uma aba por capítulo. Cada experimento tem equação, cena animada, controles, situações prontas, "Preveja antes de mexer", dedução e limites do modelo.
-3. Novo visual 3D, inspirado nos vídeos da pasta `video/`, aplicado a todas as cenas dos capítulos 1 a 5. Os capítulos 6 e 7 já nasceram assim.
+3. Novo visual 3D, inspirado nos vídeos da pasta `video/`, aplicado a todas as cenas dos capítulos 1 a 5. Os capítulos 6 a 9 já nasceram assim.
 
 | Cap. | Experimentos |
 |---|---|
@@ -27,8 +27,12 @@
 | 5 | turbilhões, Richardson, vento com atrito, perfil logarítmico, Ekman, bombeamento, xícara, decaimento, Ekman no mar |
 | 6 | onda inclinada, cavado anda, medir o invisível, cavado se aprofunda, até onde desce, bola de vorticidade, ômega, vetor Q, ciclone completo |
 | 7 | Fourier, grupo, som, água rasa, onda interna, serra, inércia-gravidade, ajuste geostrófico, Rossby, trem de ondas, ressonância |
+| 8 | onda que cresce, curva de estabilidade, por dentro da onda, energia e atraso da temperatura, energia disponível, rampa da instabilidade, Rayleigh, Eady, semente em altitude, crescimento passageiro, desenvolvimento a jusante |
+| 9 | rampa da frente, frontogênese, circulação da frente, frente que se fecha, instabilidade simétrica, serra isolada, ondas presas, vendaval, CAPE, nuvem que se mistura, supercélula, furacão, motor do furacão |
 
-Ficou de fora: vento ageostrófico (Holton 6.4.3, Fig. 6.15), pêndulo simples (7.2) e instabilidade inercial (7.5.1, volta no cap. 9).
+Ficou de fora: vento ageostrófico (Holton 6.4.3, Fig. 6.15) e pêndulo simples (7.2). A instabilidade inercial (7.5.1) entrou em `simetrica`, como caso de giro anticiclônico.
+
+Contas que vão além do texto dos livros, avisadas na página: solução de Hoskins e Bretherton (`colapso`), altura crítica da serra e salto (`vendaval`), fórmula de Emanuel (`motor`). Em `supercelula`, a divisão da tempestade é um roteiro desenhado, não uma simulação.
 
 ## Decisões que valem para os próximos capítulos
 - Prakki escreve para o **Hemisfério Sul**: testar com f < 0 antes de dizer que um sinal está errado. Baixa gira no sentido horário; alta fica à esquerda do vento.
@@ -40,6 +44,7 @@ Ficou de fora: vento ageostrófico (Holton 6.4.3, Fig. 6.15), pêndulo simples (
 - `modulos/motor.js`: página, controles, animação, cores `K` (claras, sobre fundo escuro) e `KD` (escuras, sobre relevo claro), desenho 2D `d.line`, `d.tag`, `d.arrow`.
 - `modulos/relevo.js`: **motor 3D** (WebGL 2, sem bibliotecas).
 - `modulos/capNN.js`: a física e os experimentos de cada capítulo.
+- `modulos/fis08.js`: física dos caps. 8 e 9 (objeto `fis89`), separada das cenas para poder ser testada sozinha.
 - `ferramentas/`: scripts de captura e teste.
 
 ## Equação clicável (`modulos/termos.js`)
@@ -53,7 +58,7 @@ Ficou de fora: vento ageostrófico (Holton 6.4.3, Fig. 6.15), pêndulo simples (
 ## No dia a dia (`modulos/cotidiano.js`)
 - `C` guarda as cenas; `L(cap, id, cena, o que é igual, onde falha)` liga a cena ao experimento. Uma cena pode servir a vários.
 - Endereço: `#cap7-trem-dia`. Captura: `bash ver.sh 7 trem-dia:0`. Termo em destaque: `bash ver.sh 7 trem:0:620:2`.
-- Sem par no cotidiano, de propósito: geostrófico, vento térmico, giro com a altura, circulação e latitude, curvatura, Andes, inclinação, escalas, Ekman, Ekman no mar, onda inclinada, cavado anda, cavado se aprofunda, ômega, vetor Q, ciclone completo, inércia-gravidade, Rossby. A xícara de chá já é do cotidiano.
+- Sem par no cotidiano, de propósito: geostrófico, vento térmico, giro com a altura, circulação e latitude, curvatura, Andes, inclinação, escalas, Ekman, Ekman no mar, onda inclinada, cavado anda, cavado se aprofunda, ômega, vetor Q, ciclone completo, inércia-gravidade, Rossby; no cap. 8: por dentro da onda, rampa, Rayleigh, semente, crescimento passageiro; no cap. 9: circulação da frente, simétrica, nuvem que se mistura, supercélula. A xícara de chá já é do cotidiano.
 
 ## Como reproduzir as figuras 3D
 
@@ -109,12 +114,15 @@ draw(d,W,H,s,T,y0,g){            // s = valores dos controles, T = tempo em segu
 cd ferramentas
 bash extremos.sh 7      # leva todos os controles aos extremos; o certo é "ruins 0"
 bash fisica.sh          # confere as contas do cap. 7 com os problemas dos livros
+bash fisica89.sh        # o mesmo para os caps. 8 e 9; "RUIM" não pode aparecer
 ```
 
-Últimos resultados, todos com 0 ruins: cap. 1: 1.461; 2: 1.467; 3: 1.420; 4: 1.879; 5: 1.574; 6: 1.925; 7: 2.108 testes (inclui termos e cenas do dia a dia).
+Últimos resultados, todos com 0 ruins: cap. 1: 1.461; 2: 1.467; 3: 1.420; 4: 1.879; 5: 1.574; 6: 1.925; 7: 2.108; 8: 2.197; 9: 2.611 testes (inclui termos e cenas do dia a dia).
 
-## Erros de impressão encontrados (caps. 6 e 7)
+## Erros de impressão encontrados (caps. 6 a 9)
 Os dos capítulos anteriores estão dentro dos experimentos correspondentes.
 - **Satyamurty, cap. 6:** sinal de βyu_g na seção 6.4; ζ_g = +(1/f)∇²Φ na 6.6; sinal na p. 81; último termo da Eq. 6.18.
 - **Satyamurty, cap. 7:** sinais nas Eqs. 7.29, 7.32, 7.60, 7.61 e 7.68; K⁴ em c_gy na 7.53; raiz na 7.70; na 7.7, tan α = θ₂/θ₁.
 - **Holton:** Eq. 6.36 aproximada dá metade da intensidade para onda simples; legenda da Fig. 6.12 repete "decreases"; após a Eq. 7.68, o exemplo deve ter ν > 0.
+- **Satyamurty, cap. 8 (frentes, no nosso cap. 9):** após a Eq. 8.6, no Hemisfério Sul é u_gw > u_gc; na 8.9, os três sinais são os do Hemisfério Norte; na 8.10, β é medido a partir das isotermas, e não do gradiente (a Fig. 8.5 confirma).
+- **Holton, cap. 8:** Fig. 8.11, "8 vezes em 48 h" não sai da Eq. 8.74 com os valores do texto (dá 4,7 vezes em 28 h).

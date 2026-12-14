@@ -322,4 +322,130 @@ T(7,'ressonancia',`ψ<sub>0</sub> = ${fr(`f<sub>0</sub>${q(0,'h<sub>0</sub>','z'
 ['Atrito ε','h','te','Impede que a resposta cresça sem limite e desloca o cavado.'],
 ['Variação de f com a latitude β','f','lat','Muda com a latitude e, com isso, o vento que dá ressonância.'],
 ['Vento médio U','d','U','Varie devagar: existe um vento em que a resposta dispara.']]);
+
+// ---------- Capítulo 8
+const F8=fis89,lv=s=>Math.abs(s.lat)<10?(s.lat<0?-10:10):s.lat,dob=a=>a>1e-9?nf(a*86400,2)+' por dia':'zero';
+T(8,'cresce',`${q(0,'α','z')} = ${q(1,'k','d')}${q(2,'U<sub>T</sub>','h')}[${fr(`2${q(3,'λ²','f')} − ${q(1,'k²','d')}`,`2${q(3,'λ²','f')} + ${q(1,'k²','d')}`)}]<sup>1/2</sup>`,[
+['Taxa de crescimento α','z','t','A onda cresce como e^(αt). Deixe o tempo correr: os mesmos minutos somam cada vez mais metros. A fórmula é para β = 0; os números do painel incluem β.',s=>dob(F8.duas(s).al)],
+['Número de onda k','d','L','É 2π dividido pelo comprimento. Onda curta demais deixa a raiz negativa, e nada cresce.'],
+['Vento térmico U_T','h','UT','O contraste de temperatura norte-sul. As duas setas amarelas mostram o vento em cima e embaixo. Sem ele não há energia.'],
+['Rotação e estabilidade λ²','f','lat','λ² = f²/[σ(δp)²]. Perto do equador fica pequeno, e só ondas enormes crescem.']]);
+T(8,'curva',`${q(0,'δ','z')} = ${fr(`${q(1,'β²','f')}λ⁴`,`${q(2,'k⁴','d')}(k² + 2λ²)²`)} − ${fr(`${q(3,'U<sub>T</sub>²','h')}(2${q(4,'λ²')} − k²)`,'2λ² + k²')} < 0`,[
+['Condição δ','z',null,'Se for negativo, a velocidade da onda ganha uma parte imaginária e a onda cresce. No terreno, é a parte que sai da planície.',s=>F8.duas(s).inst?'negativo: cresce':'positivo: não cresce'],
+['Efeito β','f','lat','Sempre positivo, atrapalha. Pesa mais nas ondas longas e perto do equador.'],
+['Número de onda k','d','L','Ande para a esquerda até o corte: passou dele, nenhum vento faz a onda crescer.'],
+['Vento térmico U_T','h','UT','O termo que faz crescer. Precisa vencer o de β.'],
+['Estabilidade, dentro de λ²','','sg','Ar mais estável diminui λ², e o corte anda para ondas mais longas.']]);
+T(8,'estrutura',`${q(0,'w','d')} ∝ −${fr(q(1,'f<sub>0</sub>'),q(2,'σ'))}${q(3,'U<sub>T</sub>','h')}${q(4,fr('∂ζ<sub>2</sub>','∂x'),'f')}`,[
+['Movimento vertical w','d',null,'As setas verdes. O ar sobe entre o cavado e a crista que vem a leste.',s=>f1(CAP[8].exps[2].r(s).w)+' cm/s'],
+['Rotação f_0','',null,'Negativa no Hemisfério Sul. Como o giro do cavado também troca de sinal, o ar sobe do mesmo lado nos dois hemisférios.'],
+['Estabilidade σ','','sg','Ar mais estável deixa subir menos.'],
+['Vento térmico U_T','h','UT','Quanto mais forte, mais comprido o vetor Q e mais intensa a subida.'],
+['Variação da vorticidade para leste','f','Z','Cresce com a amplitude da onda. A leste do cavado, o vento térmico traz giro ciclônico: o ar sobe, nos dois hemisférios.']]);
+T(8,'fase',`${q(0,fr('d(K′ + P′)','dt'),'h')} ∝ ${q(1,'U<sub>T</sub>','h')}${q(2,'A<sub>m</sub>','f')}${q(3,'A<sub>T</sub>','z')} k sen(${q(4,'kx<sub>0</sub>','z')})`,[
+['Variação da energia da onda','h',null,'Positiva quando o ar quente vai para o polo. No gráfico, é a altura da curva.',s=>(F8.ener(s).G>0?'+':'')+nf(F8.ener(s).G*86400,0)+' J/kg por dia'],
+['Vento térmico U_T','h','UT','O contraste de temperatura de onde a energia é tirada.'],
+['Amplitude da altura A_m','f','Z','Onda mais alta tem vento norte-sul mais forte.'],
+['Amplitude da temperatura A_T','z','Te','Mais contraste dentro da onda, mais calor transportado.'],
+['Atraso kx_0','z','x0','Deslize: em 90° o vento para o polo coincide com o ar quente. Em zero, os dois não se encontram.']]);
+T(8,'disponivel',`${q(0,'V','d')} ~ [2${q(1,fr('P','M'),'h')}]<sup>1/2</sup>,  P ∝ (${q(2,'θ<sub>2</sub>','z')} − ${q(3,'θ<sub>1</sub>','f')})`,[
+['Vento possível V','d','t','O vento se toda a energia disponível virasse movimento. Tire a parede e veja quanto já virou.',s=>nf(F8.ape(CAP[8].exps[4].q(s)).V,0)+' m/s'],
+['Energia disponível por massa P/M','h',null,'Só a parte que um rearranjo consegue soltar. É uma fração pequena do total.',s=>nf(F8.ape(CAP[8].exps[4].q(s)).fr*100,2)+'% do total'],
+['Lado quente θ_2','z','b','Mais quente, mais energia.'],
+['Lado frio θ_1','f','a','Quando os dois lados se igualam, a energia some.']]);
+T(8,'rampa',`0 < ${q(0,fr('δz','δy'),'d')} < ${q(1,fr('|∂θ/∂y|','∂θ/∂z'),'z')}`,[
+['Inclinação do caminho δz/δy','d','p','A seta verde. Precisa ficar dentro da cunha, entre a horizontal e a isentrópica.'],
+['Inclinação das isentrópicas','z','g','As linhas brancas. Contraste maior as deixa mais íngremes e abre a cunha; ar mais estável a fecha.',s=>nf(F8.ramp(s).st,2)+' m por km']]);
+T(8,'rayleigh',`${q(0,fr('∂q','∂y'),'z')} = ${q(1,'β','f')} − ${q(2,fr('∂²u','∂y²'),'d')} + ${q(3,`${fr('1','ρ<sub>0</sub>')}${fr('∂','∂z*')}(−ρ<sub>0</sub>ε${fr('∂u','∂z*')})`,'h')}`,[
+['Inclinação da vorticidade potencial ∂q/∂y','z',null,'A ladeira do terreno. Vermelha onde se inverte.',s=>F8.ray(s).tr?'muda de sinal':'sempre positiva'],
+['Efeito β','f','lat','Faz a ladeira subir para o norte nos dois hemisférios.'],
+['Curvatura do jato ∂²u/∂y²','d','U','Jato mais forte ou mais estreito aumenta a curvatura, que pode vencer β.'],
+['Parte do cisalhamento vertical','','S','Com cisalhamento constante ela é pequena no interior. O efeito grande está no chão, na condição de borda.']]);
+T(8,'eady',`${q(0,'α<sub>máx</sub>','z')} ≈ 0,31 ${fr(`${q(1,'|f|','f')}${q(2,'Λ','h')}`,q(3,'N','z'))},  ${q(4,'L<sub>máx</sub>','d')} ≈ 5,5 ${fr('NH','|f|')}`,[
+['Maior taxa de crescimento','z',null,'A da onda do tamanho preferido. O 0,31 vale para uma onda que não muda na direção norte-sul; na onda quadrada desta cena é cerca de 0,22.'],
+['Rotação |f|','f','lat','Mais perto do polo, cresce mais depressa e o tamanho preferido é menor.'],
+['Aumento do vento com a altura Λ','h','S','As setas à esquerda. Dobrar Λ dobra a taxa e não muda o tamanho.'],
+['Estabilidade N','z','N','Ar estável freia o crescimento e aumenta a onda.'],
+['Tamanho preferido L_máx','d','L','Procure no controle o comprimento que dobra mais depressa.',s=>nf(5.54*F8.eady({...s,fo:0}).LR,0)+' km']]);
+T(8,'semente',`${q(0,fr('∂b<sub>0</sub>','∂t'),'z')} = ik${q(1,'Λ','h')}${q(2,'ψ(0)','f')}`,[
+['Aquecimento no chão','z','t','A temperatura embaixo muda porque o vento da perturbação carrega ar quente ou frio.'],
+['Aumento do vento com a altura Λ','h','S','Pelo vento térmico, é o mesmo que o contraste de temperatura de norte a sul. Sem ele, o vento não teria o que carregar.'],
+['Vento que chega ao chão ψ(0)','f','L','Soma do giro próprio e do que desce da tropopausa. Onda larga alcança mais fundo.']]);
+T(8,'passageiro',`${q(0,fr('ψ<sub>máx</sub>','ψ<sub>0</sub>'),'h')} = ${fr('1',q(1,'μ','d'))},  ${q(2,'t<sub>máx</sub>','d')} = ${fr('π',`2kμ${q(3,'U<sub>T</sub>','h')}`)}`,[
+['Crescimento máximo','h',null,'Quantas vezes a parte comum às duas camadas aumenta.',s=>'×'+f1(F8.pass(s).fat)],
+['Distância até o corte μ','d','L','Vai a zero quando a onda chega ao tamanho que seria instável. Aproxime-se de 3.040 km.',s=>nf(F8.pass(s).mu,2)],
+['Tempo até o auge','d','t','Siga o gráfico: depois do auge a onda devolve o que ganhou.',s=>tempo(F8.pass(s).tm)],
+['Vento térmico U_T','h','UT','Apressa o ciclo, mas não muda o máximo.']]);
+T(8,'jusante',`${q(0,'c<sub>g</sub>','d')} = ${q(1,'U<sub>m</sub>')} + ${q(2,'U<sub>T</sub>','h')}μ(1 + ${fr(`4${q(3,'k²','d')}λ²`,'k⁴ − 4λ⁴')})`,[
+['Velocidade do grupo c_g','d','t','A marca verde. É nela que vai a energia.',s=>f1(F8.paco({L:s.L,UT:s.UT,Um:s.Um}).cg)+' m/s'],
+['Vento médio U_m','','Um','Carrega cristas e grupo por igual.'],
+['Vento térmico U_T','h','UT','Multiplica as duas velocidades próprias da onda.'],
+['Número de onda k','d','L','Perto do corte, o parêntese cresce muito: o grupo dispara na frente.']]);
+
+// ---------- Capítulo 9
+T(9,'frente',`${q(0,fr('dz','dy'))} = ${fr(`${q(1,'f','f')} T ${q(2,'(u<sub>gw</sub> − u<sub>gc</sub>)','d')}`,`g ${q(3,'(T<sub>w</sub> − T<sub>c</sub>)','z')}`)}`,[
+['Inclinação da frente dz/dy','',null,'A rampa da cunha azul. No Sul é negativa: sobe para o sul.',s=>{const m=CAP[9].exps[0].m(s).m;return m?'1 para '+nf(1/m,0):'zero'}],
+['Rotação f','f','lat','Sem ela o ar frio se deitaria no chão. O sinal troca com o hemisfério, e a rampa sobe sempre para o lado do polo.'],
+['Diferença de vento','d','du','As setas verdes opostas. É o giro ciclônico da frente.'],
+['Diferença de temperatura','z','dT','Está embaixo na fração: contraste maior deita a frente.']]);
+T(9,'frontogenese',`${q(0,'F','z')} = ½|∇θ|(${q(1,'D','d')} cos 2${q(2,'β','h')} − ${q(3,'δ','f')})`,[
+['Função frontogenética F','z','t','Positiva, o gradiente aumenta. Vale para o instante inicial; depois as isotermas giram.',s=>{const F=F8.fron(s).F*86400;return(F>0?'+':'')+f1(F)+' °C em 100 km por dia'}],
+['Deformação D','d','D','As quatro setas verdes: estica num eixo e aperta no outro.'],
+['Ângulo β','h','b','Entre o eixo amarelo e as isotermas. Abaixo de 45° aperta; acima, afasta.'],
+['Divergência δ','f','e','Negativa é convergência, que junta as isotermas.']]);
+T(9,'circulacao',`${q(0,'N<sub>s</sub>²','h')}${fr('∂²ψ','∂y²')} + ${q(1,'F²','f')}${fr('∂²ψ','∂z²')} + 2${q(2,'S²','h')}${fr('∂²ψ','∂y∂z')} = 2${q(3,'Q<sub>2</sub>','z')}`,[
+['Estabilidade N_s²','',null,'Resiste à subida e achata a circulação.'],
+['Resistência da rotação F²','f',null,'Resiste ao movimento através da frente. Fica menor onde o giro é anticiclônico, e a circulação se alarga ali.'],
+['Termo cruzado S²','h','dT','Vem do contraste de temperatura. É ele que inclina a circulação. Na versão quase geostrófica não existe: troque a teoria e compare.'],
+['Aperto do vento Q_2','z','K','A causa de tudo. Com K zero a circulação some.']]);
+T(9,'colapso',`${q(0,fr('D<sub>g</sub>','Dt'))}${q(1,fr('∂b','∂y'),'z')} = ${q(2,'Q<sub>2</sub>','z')} − ${q(3,fr('∂v<sub>a</sub>','∂y'),'d')}${fr('∂b','∂y')} − ${q(4,fr('∂w','∂y'))}N²`,[
+['Mudança seguindo o ar','','t','Deixe o tempo correr e compare as duas curvas do gráfico.'],
+['Gradiente de temperatura','z','dT','A distância entre as linhas no chão.',s=>{const h=F8.hosk(s);return h.fe?'sem limite':f1(h.gs(s.t*3600)*1e5)+' °C em 100 km'}],
+['Aperto do vento Q_2','z','K','Sozinho, aumenta o gradiente como uma exponencial, a linha azul.'],
+['Ajuda da circulação ∂v_a/∂y','d',null,'No chão a circulação converge na frente e multiplica o próprio gradiente. Por isso a curva vermelha dispara.'],
+['Subida e descida ∂w/∂y','',null,'Zero no chão. Mais acima, afrouxa as isotermas: lá a frente não se fecha.']]);
+T(9,'simetrica',`${q(0,'Ri','h')}(1 + ${q(3,'ζ<sub>g</sub>/f','h')}) < 1,  Ri = ${fr(q(1,'N<sub>s</sub>²','z'),`(${q(2,'∂u<sub>g</sub>/∂z','d')})²`)}`,[
+['Número de Richardson Ri','h',null,'O número que resume a disputa. Sem giro do vento médio, basta que seja menor que 1.',s=>nf(CAP[9].exps[4].e(s).Ri,2)],
+['Estabilidade N_s²','z','N','Deita as rampas vermelhas e protege.'],
+['Aumento do vento com a altura','d','S','Levanta as rampas vermelhas e deita as azuis. Perto de frentes ele é grande.'],
+['Giro do vento médio ζ/f','h','z','Anticiclônico, aproxima da instabilidade.']]);
+T(9,'isolada',`${q(0,'m²','d')} = ${fr(q(1,'N²','h'),q(2,'U²','d'))} − ${q(3,'k²','f')}`,[
+['Número de onda vertical m²','d',null,'Positivo, a onda sobe. Negativo, ela morre perto do chão. Cada pedaço da serra tem o seu.'],
+['Estabilidade N²','h','N','Ar mais estável deixa subir ondas mais curtas.'],
+['Vento U²','d','U','Vento forte aumenta o comprimento da onda, e só serras largas mandam energia para cima.'],
+['Larguras contidas na serra k²','f','a','Serra larga contém k pequeno. A estreita contém quase só k grande.']]);
+T(9,'sotavento',`${q(0,'l<sub>2</sub>','f')} < ${q(1,'k','d')} < ${q(2,'l<sub>1</sub>','h')},  l = ${fr('N',q(3,'U','d'))}`,[
+['Scorer em cima l_2','f','N2','Precisa ser menor que k, para a onda não escapar.',s=>nf(s.N2/s.U,2)+' por km'],
+['Onda presa k','d','zi','O valor que encaixa na camada de baixo. Mude a espessura e veja o comprimento mudar.',s=>{const p=F8.presas(s);return p.length?f1(p[0])+' km de crista a crista':'nenhuma'}],
+['Scorer embaixo l_1','h','N','Precisa ser maior que k, para a onda existir na camada.',s=>nf(s.N/s.U,2)+' por km'],
+['Vento U','d','U','Vento mais forte diminui os dois valores e estica a onda.']]);
+T(9,'vendaval',`${q(0,'Fr²','h')} = ${fr(`${q(1,'U','d')}²`,`${q(2,'g′','h')}${q(3,'H','f')}`)},  (1 − Fr²)${q(4,fr('∂u','∂x'),'d')} ∝ ${q(5,fr('∂h<sub>M</sub>','∂x'),'z')}`,[
+['Número de Froude Fr','h',null,'Vento dividido pela velocidade das ondas na camada. Quando passa de 1, tudo se inverte.',s=>nf(F8.hidr(s).F0,2)+' antes da serra'],
+['Vento antes da serra U','d','U','Com mais vento, a corrente vira rápida com serra mais baixa.'],
+['Gravidade reduzida g′','h','r','A diferença de peso entre o ar frio e o de cima. Pequena, a camada reage devagar e o Froude aumenta.'],
+['Espessura H','f','H','Camada funda é mais difícil de virar.'],
+['Aceleração do vento ∂u/∂x','d',null,'Positiva na subida da serra se Fr < 1 e positiva na descida se Fr > 1. No vendaval, as duas coisas acontecem.'],
+['Inclinação da serra ∂h_M/∂x','z','h','Serra mais alta leva o Froude até 1 no topo.']]);
+T(9,'cape',`${q(0,'CAPE','z')} = ∫ g ${fr(`${q(1,'T<sub>parcela</sub>','d')} − ${q(2,'T<sub>fora</sub>','h')}`,'T<sub>fora</sub>')} dz,  ${q(3,'w<sub>máx</sub>','d')} = √(2 CAPE)`,[
+['Energia disponível CAPE','z','u','A área vermelha do gráfico. A umidade do chão é o que mais a alimenta.',s=>nf(F8.sond({T:s.T,u:s.u,G:s.G}).B,0)+' J/kg'],
+['Temperatura da parcela','d','T','Sai do chão. Mais quente e mais úmida, chega mais quente lá em cima.'],
+['Temperatura do ar em volta','h','G','Se cair depressa com a altura, o ar de cima é frio, e a parcela ganha vantagem.'],
+['Subida máxima','d',null,'O teto sem mistura e sem peso das gotas.',s=>nf(F8.sond({T:s.T,u:s.u,G:s.G}).w,0)+' m/s']]);
+T(9,'entranha',`${fr('d','dz')}(${q(0,fr('w²','2'),'d')}) = ${q(1,`g${fr('T<sub>nuvem</sub> − T<sub>fora</sub>','T<sub>fora</sub>')}`)} − ${q(2,'λ','z')}w²`,[
+['Energia da subida w²/2','d',null,'No gráfico, a curva verde é w.',s=>{const r=CAP[9].exps[9].r(s)[1];return r.lnb==null?'não sobe':nf(r.wm,0)+' m/s no máximo'}],
+['Empuxo','','u','A mistura também o diminui, porque esfria a nuvem. Ar seco em volta piora.'],
+['Mistura λ','z','la','As setas vermelhas. O ar engolido estava parado e rouba velocidade.']]);
+T(9,'supercelula',`${q(0,fr('∂ζ′','∂t'),'z')} = ${q(1,fr('∂w′','∂y'),'d')} ${q(2,fr('du','dz'),'h')}`,[
+['Giro em pé que aparece','z','t','Os dois anéis: vermelho anti-horário, azul horário. Um de cada lado.'],
+['Variação da subida de sul para norte','d','w','De um lado da corrente a subida aumenta para o norte; do outro, diminui. Daí os sinais opostos.'],
+['Giro deitado du/dz','h','S','As linhas amarelas. A corrente as dobra para cima.',s=>sci(s.S/4e3)+' s⁻¹']]);
+T(9,'furacao',`${q(0,fr('v²','r'),'z')} + ${q(1,'fv','f')} = ${q(2,fr('∂Φ','∂r'))}`,[
+['Centrífuga v²/r','z','V','Cresce com o quadrado do vento. Perto do olho é dezenas de vezes maior que Coriolis.'],
+['Coriolis fv','f','lat','Só iguala a centrífuga longe do centro, no círculo azul.',s=>'iguais a '+nf(CAP[9].exps[11].f(s).ri/1e3,0)+' km'],
+['Força da pressão ∂Φ/∂r','','r','A rampa do funil. Precisa segurar as outras duas.',s=>nf(1010-CAP[9].exps[11].f(s).p(0),0)+' hPa a menos no centro']]);
+T(9,'motor',`${q(0,'V<sub>p</sub>²','h')} = ${fr('C<sub>k</sub>','C<sub>D</sub>')} ${fr(`${q(1,'T<sub>s</sub>','z')} − ${q(2,'T<sub>0</sub>','f')}`,q(2,'T<sub>0</sub>','f'))} ${q(3,'(k<sub>s</sub>* − k)','d')}`,[
+['Vento no limite V_p','h',null,'A linha tracejada do gráfico. Fórmula de Emanuel, que vai além do texto de Holton.',s=>nf(F8.moto(s).Vp,0)+' m/s'],
+['Temperatura do mar T_s','z','T','Conta duas vezes: aumenta o rendimento e, principalmente, o vapor que o mar oferece.'],
+['Temperatura do topo T_0','f','o','Topo mais frio, máquina mais eficiente.'],
+['Desequilíbrio entre mar e ar','d','u','Quanto calor o mar ainda pode ceder. Com ar saturado na mesma temperatura, seria zero.',s=>f1(F8.moto(s).dk/1e3)+' kJ/kg']]);
 }
