@@ -9,11 +9,11 @@
 - Para retomar com o Claude: abrir o terminal nesta pasta e pedir "leia o DIARIO_DE_BORDO.md e siga para o capítulo 8".
 
 ## Pontos anotados (14/12/2026)
-- **"Colocar no cantinho da tela de experimento"** (pedido do usuário): falta confirmar o que vai no canto. Hipótese: o experimento do dia a dia, hoje nos botões "Na atmosfera | No dia a dia" acima do título.
+- **Tela cheia** (pedido do usuário, feito): ícone no canto da cena. Os controles viram painel flutuante de fundo opaco, que pode ser escondido. Código: `telaCheia` em `motor.js` e `cheia.css`.
 - **GitHub:** https://github.com/Science-DFix/Din-mica (público). `biblioteca/` e `video/` ficam fora pelo `.gitignore`: livros com direitos autorais, vídeos de terceiros e 1,5 GB.
 
 ## O que foi feito
-0. Sugestões do professor (14/12/2026): **equação clicável** nos 63 experimentos e versão **No dia a dia** em 45 deles (ver seções próprias abaixo).
+0. Sugestões do professor (14/12/2026): **equação clicável** nos 64 experimentos e versão **No dia a dia** em 45 deles (ver seções próprias abaixo).
 1. Levantamento de livros, artigos e aulas, reunidos em `biblioteca/`.
 2. Formato do curso: uma aba por capítulo. Cada experimento tem equação, cena animada, controles, situações prontas, "Preveja antes de mexer", dedução e limites do modelo.
 3. Novo visual 3D, inspirado nos vídeos da pasta `video/`, aplicado a todas as cenas dos capítulos 1 a 5. Os capítulos 6 e 7 já nasceram assim.

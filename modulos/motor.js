@@ -49,6 +49,14 @@ function ui(){const x=at,s=x.s;for(const c of x.ctl){$('i-'+c.k).value=s[c.k];$(
  $('num').innerHTML=x.num(s).map(r=>`<span class="${r[2]||''}">${r[0]}</span><b class="${r[2]||''}">${r[1]}</b>`).join('');$('say').textContent=x.say(s);
  if(x.play)$('play').textContent=play?'Pausar':x.play.l;cartao();
  document.querySelectorAll('.pre').forEach((b,i)=>b.setAttribute('aria-pressed',Object.entries(x.pre[i][1]).every(([k,v])=>x.play?.k==k||Math.abs(s[k]-v)<1e-6)));pinta()}
+// tela cheia: botão no canto da cena. Onde o navegador recusa a tela cheia de verdade, o experimento ocupa a janela
+function telaCheia(){const l=document.querySelector('.lab'),k=l.querySelector('.sky'),c=k.querySelector('canvas');
+ k.insertAdjacentHTML('beforeend','<button class="esc" aria-pressed="false" title="Esconder ou mostrar os controles" aria-label="Esconder os controles"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button><button class="max" title="Tela cheia" aria-label="Tela cheia"><svg viewBox="0 0 24 24"><path class="a" d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/><path class="b" d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/></svg></button>');
+ const m=k.querySelector('.max'),e=k.querySelector('.esc'),v=x=>{l.classList.toggle('cheia',x);m.title=x?'Sair da tela cheia':'Tela cheia';m.setAttribute('aria-label',m.title);if(!x){l.classList.remove('so');e.setAttribute('aria-pressed',false)}};
+ m.onclick=()=>{const x=!l.classList.contains('cheia');v(x);if(x)l.requestFullscreen?.().catch(()=>{});else if(document.fullscreenElement)document.exitFullscreen()};
+ e.onclick=()=>e.setAttribute('aria-pressed',l.classList.toggle('so'));
+ l.onfullscreenchange=()=>{if(!document.fullscreenElement)v(false)};document.onkeydown=q=>{if(q.key=='Escape'&&l.classList.contains('cheia')&&!document.fullscreenElement)v(false)};
+ new ResizeObserver(()=>{const W=c.clientWidth,H=c.clientHeight;for(const[n,x]of[['gx',W/2],['gy',H*.55],['gr',Math.max(W,H)*.75]])k.style.setProperty('--'+n,x+'px')}).observe(c)}
 // termos clicáveis: x.tm=[{n:nome,c:cor,k:controle,t:texto,v:s=>valor,dois,tres}], ligados aos <span data-t> da equação
 let tsel=-1,varre=null;
 function cartao(){const x=at,c=$('termo');if(!c)return;const t=x.tm[tsel];if(!t){if(c.dataset.i!='-1'){c.dataset.i=-1;c.innerHTML='<p>Clique em um trecho da equação para vê-lo na cena.</p>'}return}
@@ -63,14 +71,14 @@ function monta(x){at=x;play=false;tsel=-1;varre=null;FO.c=null;ULT=null;
  for(const c of x.ctl)$('i-'+c.k).oninput=e=>{para();x.s[c.k]=+e.target.value;if(x.play?.k==c.k)play=false;ui()};
  document.querySelectorAll('.pre').forEach((b,i)=>b.onclick=()=>{para();Object.assign(x.s,x.pre[i][1]);play=false;T=0;ui()});
  if(x.play)$('play').onclick=()=>{const p=x.play;if(!play&&x.s[p.k]>=p.b-1e-9)x.s[p.k]=p.a;play=!play;ui()};
- ro.disconnect();ro.observe($('cv'));ui()}
+ telaCheia();ro.disconnect();ro.observe($('cv'));ui()}
 const ro=new ResizeObserver(()=>pinta());
 function passo(dt){const q=varre,c=q.c;q.t+=dt/6;if(q.t>=1){para();ui();return}const a=Math.min(1,q.t*8,(1-q.t)*8),z=q.m+q.am*Math.sin(2*Math.PI*q.t),v=q.v+(z-q.v)*a;at.s[q.k]=+(Math.round((v-c.a)/c.st)*c.st+c.a).toFixed(6);ui()}
 function laco(now){const dt=Math.min(.05,(now-ult)/1e3||0);ult=now;if(at){if(varre)passo(dt);if(play){const p=at.play;at.s[p.k]=Math.min(p.b,at.s[p.k]+(p.b-p.a)*dt/p.d);if(at.s[p.k]>=p.b)play=false;ui()}if(!calmo.matches){T+=dt;pinta()}}requestAnimationFrame(laco)}
 function rota(){const m=/^#cap(\d+)(?:-([a-z]+))?(-dia)?$/.exec(location.hash)||[0,'1'],n=CAP[m[1]]?m[1]:'1',c=CAP[n];at=null;
  $('caps').innerHTML=Object.entries(CAP).map(([k,v])=>`<a href="#cap${k}" class="${v.exps?'':'plan'}" ${k==n?'aria-current="page"':''}>Capítulo ${k}</a>`).join('');
  let h='';const x0=c.exps&&(c.exps.find(e=>e.id==m[2])||c.exps[0]),x=m[3]&&x0?.dia||x0;
- if(x)h=`<nav class="tabs sub" aria-label="Experimentos">${c.exps.map(e=>`<a href="#cap${n}-${e.id}" ${e==x0?'aria-current="page"':''}>${e.n}</a>`).join('')}</nav>`+(x0.dia?`<nav class="modo" aria-label="Versão do experimento"><a href="#cap${n}-${x0.id}" ${x==x0?'aria-current="true"':''}>Na atmosfera</a><a href="#cap${n}-${x0.id}-dia" ${x!=x0?'aria-current="true"':''}>No dia a dia</a></nav>`:'')+(x.frame?`<iframe src="${x.frame}" title="${x.n}"></iframe>`:painel(x));
+ if(x)h=`<nav class="tabs sub" aria-label="Experimentos">${c.exps.map(e=>`<a href="#cap${n}-${e.id}" ${e==x0?'aria-current="page"':''}>${e.n}</a>`).join('')}</nav>`+(x0.dia?`<nav class="modo" aria-label="Versão do experimento"><a href="#cap${n}-${x0.id}" ${x==x0?'aria-current="true"':''}>Na atmosfera</a><a href="#cap${n}-${x0.id}-dia" ${x!=x0?'aria-current="true"':''}>No dia a dia</a></nav>`:'')+(x.frame?`<iframe src="${x.frame}" title="${x.n}" allow="fullscreen"></iframe>`:painel(x));
  else{h=`<section><h2>${c.t}</h2><p class="ref">Holton, cap. ${n}. ${c.s}.</p></section>`;h+=`<section><h3>Experimentos previstos</h3><ul>${c.plan.map(p=>`<li>${p}</li>`).join('')}</ul></section>`}
  $('main').innerHTML=h;if(x&&!x.frame)monta(x);for(const a of document.querySelectorAll('[aria-current]')){const p=a.parentElement;p.scrollLeft=a.offsetLeft-p.offsetLeft-p.clientWidth/2+a.offsetWidth/2}}
 function iniciar(){addEventListener('hashchange',rota);rota();requestAnimationFrame(laco)}
