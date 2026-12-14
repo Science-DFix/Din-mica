@@ -45,6 +45,7 @@ Contas que vão além do texto dos livros, avisadas na página: solução de Hos
 - `modulos/relevo.js`: **motor 3D** (WebGL 2, sem bibliotecas).
 - `modulos/capNN.js`: a física e os experimentos de cada capítulo.
 - `modulos/fis08.js`: física dos caps. 8 e 9 (objeto `fis89`), separada das cenas para poder ser testada sozinha.
+- `.claude/skills/cena-3d/SKILL.md`: skill do Claude Code com a receita completa de um experimento novo (chamar com `/cena-3d`). Atualizar quando a receita mudar.
 - `ferramentas/`: scripts de captura e teste.
 
 ## Equação clicável (`modulos/termos.js`)

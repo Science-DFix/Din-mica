@@ -16,4 +16,4 @@ Baixe a pasta e abra `index.html` no navegador. Funciona sem internet e sem inst
 
 ## Para desenvolver
 
-Leia `DIARIO_DE_BORDO.md`: estrutura dos arquivos, receita das cenas e testes.
+Leia `DIARIO_DE_BORDO.md`: estrutura dos arquivos, receita das cenas e testes. Quem usa o Claude Code nesta pasta já tem a skill `cena-3d` (`.claude/skills/cena-3d/`), que guia a criação de experimentos novos.
